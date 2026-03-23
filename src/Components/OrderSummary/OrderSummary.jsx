@@ -1,55 +1,76 @@
 import React from "react";
 
-const OrderSummary = ({ cart, subtotal, shippingFee, orderTotal, setOrderPlace,setOrderSummary,setCart }) => {
-  const handlePlaceOrder = ()=>{
-    setOrderSummary(false)
-    setOrderPlace(true)
-    setCart([])
-  }
+const OrderSummary = ({
+  cart,
+  subtotal,
+  shippingFee,
+  orderTotal,
+  setOrderPlace,
+  setOrderSummary,
+  setCart,
+}) => {
+  const handlePlaceOrder = () => {
+    setOrderSummary(false);
+    setOrderPlace(true);
+    setCart([]);
+  };
+
   return (
-    <section className="flex justify-center items-center bg-black/95 fixed inset-0 z-40">
-      <div className="bg-zinc-100 p-8 w-150 rounded-lg borded-1 border-zinc-300 ">
-        <h2 className="text-3xl text-zinc-800 font-bold mb-5 text-center">
-          Order Summary
-        </h2>
-        <div>
-          <div>
-            {cart.map((item) => (
-              <div key={item.id} className="flex justify-between items-center border-b border-zinc-300">
-                <span className="text-zinc-800 py-2">
-                  {item.name}(x{item.quantity})
-                </span>
-                <span className="text-zinc-800 py-2">
-                  ${(item.price * item.quantity).toFixed(2)}
-                </span>
-              </div>
-            ))}
-          </div>
+    <section className="flex justify-center items-center bg-black/60 backdrop-blur-sm fixed inset-0 z-50 px-4">
+      <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-zinc-100 overflow-hidden animate-fade-in">
+        {/* Header */}
+        <div className="bg-green-600 px-8 py-5 text-center">
+          <h2 className="text-2xl text-white font-bold tracking-wide">
+            🧾 Order Summary
+          </h2>
+        </div>
 
-          <div className="flex justify-between pt-3">
-            <span className="text-zinc-800">Subtotal</span>
-            <span className="text-zinc-800">${subtotal.toFixed(2)}</span>
-          </div>
+        {/* Items */}
+        <div className="px-8 py-5 max-h-64 overflow-y-auto scroll">
+          {cart.map((item) => (
+            <div
+              key={item.id}
+              className="flex justify-between items-center border-b border-zinc-100 py-2.5"
+            >
+              <span className="text-zinc-700 text-sm">
+                {item.name}{" "}
+                <span className="text-zinc-400 text-xs">(×{item.quantity})</span>
+              </span>
+              <span className="text-zinc-800 font-semibold text-sm">
+                ${(item.price * item.quantity).toFixed(2)}
+              </span>
+            </div>
+          ))}
+        </div>
 
-          <div className="flex justify-between py-3">
-            <span className="text-zinc-800">Shipping & Handling</span>
-            <span className="text-zinc-800">${shippingFee.toFixed(2)}</span>
+        {/* Totals */}
+        <div className="px-8 py-4 bg-zinc-50 space-y-2">
+          <div className="flex justify-between text-zinc-600 text-sm">
+            <span>Subtotal</span>
+            <span>${subtotal.toFixed(2)}</span>
           </div>
-
-          <div className="flex justify-between pt-3 border-t borderzinc-300 mb-5">
-            <span className="text-green-600 font-bold text-xl">
-              Order Total
-            </span>
-            <span className="text-green-600 font-bold text-xl">
-              ${orderTotal.toFixed(2)}
-            </span>
+          <div className="flex justify-between text-zinc-600 text-sm">
+            <span>Shipping & Handling</span>
+            <span>${shippingFee.toFixed(2)}</span>
+          </div>
+          <div className="flex justify-between text-green-700 font-bold text-base border-t border-zinc-200 pt-3">
+            <span>Order Total</span>
+            <span>${orderTotal.toFixed(2)}</span>
           </div>
         </div>
-        <div className="flex mt-10 gap-x-3">
-          <button className="bg-zinc-800 flex-1 py-3 active:bg-zinc-900 text-white rounded-lg cursor-pointer" onClick={()=>setOrderSummary(false)}>
+
+        {/* Action Buttons */}
+        <div className="flex gap-3 px-8 py-5">
+          <button
+            className="flex-1 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-semibold py-3 rounded-xl cursor-pointer transition-colors"
+            onClick={() => setOrderSummary(false)}
+          >
             Cancel
           </button>
-          <button className="bg-green-600 py-3 active:bg-green-700 text-white rounded-lg cursor-pointer" onClick={handlePlaceOrder}>
+          <button
+            className="flex-1 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white font-semibold py-3 rounded-xl cursor-pointer transition-colors shadow-lg hover:shadow-green-500/30"
+            onClick={handlePlaceOrder}
+          >
             Place Order
           </button>
         </div>
