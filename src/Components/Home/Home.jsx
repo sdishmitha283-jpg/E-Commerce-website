@@ -45,7 +45,10 @@ const Home = () => {
     return stored ? JSON.parse(stored) : [];
   });
 
-  const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const subtotal = cart.reduce(
+    (acc, item) => acc + item.price * item.quantity,
+    0,
+  );
   const totalItem = cart.reduce((acc, item) => acc + item.quantity, 0);
   const shippingFee = totalItem * 2;
   const orderTotal = subtotal + shippingFee;
@@ -54,7 +57,10 @@ const Home = () => {
   const showToast = useCallback((message, type = "success", icon = "✓") => {
     const id = Date.now();
     setToasts((prev) => [...prev, { id, message, type, icon }]);
-    setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 3000);
+    setTimeout(
+      () => setToasts((prev) => prev.filter((t) => t.id !== id)),
+      3000,
+    );
   }, []);
 
   // ── Scroll listeners ────────────────────────────────────────────────────────
